@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Resume Builder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Resume Editor | PixelForge Studio</title>
+<meta name="description" content="Create and edit resumes privately with 25 free templates and PDF export."><meta name="robots" content="noindex"><meta name="theme-color" content="#142b43"><link rel="icon" href="../icon.svg"><link rel="manifest" href="../manifest.webmanifest">
 <style>
 :root{
   --blue:#1d4ed8; --blue-d:#1e40af; --ink:#17202e; --mut:#66707f;
@@ -289,15 +290,22 @@ textarea.t{min-height:90px; resize:vertical;}
 .tpl-folio h1.r-name{font-size:28px;}
 .tpl-folio .r-sec h2{border-bottom:2px solid var(--accent); display:inline-block; padding:0 2px 4px;}
 </style>
-</head>
+<style>
+:root{--blue:#176b8c;--blue-d:#103b55;--ink:#142b43;--mut:#526579;--bg:#f0f4f6;--card:#fff;--line:#dbe4e9;}
+body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+.topbar{background:#142b43;padding:18px max(18px,calc((100vw - 1120px)/2));box-shadow:none}.homebrand{font-size:20px;font-weight:800;letter-spacing:-.5px;color:white;text-decoration:none}.sub{color:#c3d6e2}.iconbtn{border:1px solid #547184;background:transparent}.wrap{max-width:980px;padding:24px 20px 60px}.intro{padding:28px 0 24px}.intro h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-1.7px;margin:12px 0}.intro p{color:var(--mut);max-width:540px}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:var(--blue)!important}.card{padding:24px;border-radius:18px;box-shadow:0 7px 24px #142b4308}.btn{border-radius:10px;min-height:44px}.btn.ghost,.chip{background:#e4eff2;color:#16455d}.btnrow{flex-wrap:wrap}.tabs{top:78px;padding:10px 0 14px;gap:8px}.tab{border-radius:8px;min-height:44px;background:white;border:1px solid var(--line)}.tab.on{border-color:var(--blue)}.tplgrid{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}.tpl{color:var(--ink);padding:12px;text-align:left}.tpl .swatch{height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;overflow:hidden}.tpl .swatch span{display:block;width:45%;height:3px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px #142b4330}.tpl .swatch span:first-child{height:7px;width:52%}.tpl .tn{text-align:center}.tpl.sel{box-shadow:0 0 0 2px #176b8c33}.paperwrap{background:#d9e4eb}.paper{overflow-wrap:anywhere}.paper .r-item .rd{white-space:normal}.tpl-glacier .r-side{color:#173653}.paper .r-side .r-contact{color:inherit}.paper .r-photo{float:right}.paper .r-head:after{content:"";display:block;clear:both}#printArea{display:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ef9b29;outline-offset:3px}dialog{border:1px solid var(--line);border-radius:18px;padding:28px;max-width:min(460px,90vw);color:var(--ink)}dialog::backdrop{background:#142b4380}dialog a{color:var(--blue)}.rescard .nm{overflow-wrap:anywhere}
+@media(max-width:520px){.wrap{padding:14px 12px 45px}.card{padding:16px}.row2{grid-template-columns:1fr}.rescard{flex-direction:column;align-items:flex-start}.rescard .acts{width:100%}.mini{min-height:40px}.topbar{padding:12px}.tabs{top:64px}.paperwrap{padding:10px;overflow-x:auto}.paperwrap .paper{min-width:480px}.intro{padding:18px 0}.skilladd input{min-width:0}.wrap#view-editor>.card:first-child{flex-wrap:wrap}.wrap#view-editor>.card:first-child input{min-width:120px}}
+@page{size:A4;margin:12mm}
+@media print{html,body{margin:0!important;padding:0!important;background:white!important}body>*{display:none!important}body>#printArea{display:block!important}.paper{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;box-shadow:none!important;overflow:visible!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:12px;padding:18px 22px}.paper.tplayout,.paper.tpl-modern,.paper.tpl-executive,.paper.tpl-aurora,.paper.tpl-sunset{padding:0}.paper .r-item,.paper .t-item,.paper .r-edu{break-inside:avoid}.paper h2{break-after:avoid}.paper .r-side{max-width:none}.paper .r-main{padding:20px 18px}}
+</style></head>
 <body>
 <div class="topbar">
-  <div><h1>Resume Builder</h1><div class="sub">Worldwide-ready CVs, offline</div></div>
-  <div><button class="iconbtn gold" id="btnPremiumTop">👑 Premium</button></div>
+  <div><a class="homebrand" href="../">Resume Builder</a><div class="sub">A PixelForge Studio tool</div></div>
+  <button class="iconbtn" id="btnCredits">About &amp; credits</button>
 </div>
 
 <!-- ============ HOME ============ -->
-<div class="wrap" id="view-home">
+<main class="wrap" id="view-home"><div class="intro"><p class="eyebrow">YOUR WORKSPACE</p><h1>Your next chapter starts here.</h1><p>Build a resume that feels like you. All 25 templates are free, forever.</p></div>
   <div class="btnrow" style="margin:0 0 14px;">
     <button class="btn block" id="btnNew">＋ New Resume</button>
   </div>
@@ -307,12 +315,8 @@ textarea.t{min-height:90px; resize:vertical;}
     <div class="hint">Tap <b>＋ New Resume</b> to start from scratch, or load a sample to see how it works.</div>
     <div class="btnrow"><button class="btn ghost" id="btnSample">Load sample resume</button></div>
   </div>
-  <div class="card" id="premiumCard">
-    <div class="sec-title">👑 Premium — $9 one-time</div>
-    <div class="hint">Unlocks 20 extra designer templates. Pay once, yours forever, works fully offline.</div>
-    <div class="btnrow"><button class="btn gold" id="btnPremiumHome">Get Premium</button></div>
-  </div>
-</div>
+  <div class="card" id="localCard"><div class="sec-title">Your data stays on this device</div><p class="hint">Resumes are stored in your browser. Keep a backup before clearing browser data.</p><div class="btnrow"><button class="btn ghost" id="btnBackup">Export backup</button><button class="btn ghost" id="btnImport">Import backup</button></div><input type="file" id="backupInput" accept="application/json,.json" hidden></div>
+</main>
 
 <!-- ============ EDITOR ============ -->
 <div class="wrap hidden" id="view-editor">
@@ -332,15 +336,15 @@ textarea.t{min-height:90px; resize:vertical;}
   </div>
   <div class="card" id="tab-personal">
     <div class="sec-title">Personal details</div>
-    <label class="f">Full name</label><input class="t" id="p_fullName" placeholder="Jane Cooper">
-    <label class="f">Job title</label><input class="t" id="p_title" placeholder="Senior Accountant">
+    <label class="f" for="p_fullName">Full name</label><input class="t" id="p_fullName" placeholder="Jane Cooper">
+    <label class="f" for="p_title">Job title</label><input class="t" id="p_title" placeholder="Senior Accountant">
     <div class="row2">
-      <div><label class="f">Email</label><input class="t" id="p_email" placeholder="jane@email.com"></div>
-      <div><label class="f">Phone</label><input class="t" id="p_phone" placeholder="+1 555 0100"></div>
+      <div><label class="f" for="p_email">Email</label><input class="t" id="p_email" placeholder="jane@email.com"></div>
+      <div><label class="f" for="p_phone">Phone</label><input class="t" id="p_phone" placeholder="+1 555 0100"></div>
     </div>
     <div class="row2">
-      <div><label class="f">Location</label><input class="t" id="p_location" placeholder="Lahore, Pakistan"></div>
-      <div><label class="f">Website / LinkedIn</label><input class="t" id="p_website" placeholder="linkedin.com/in/jane"></div>
+      <div><label class="f" for="p_location">Location</label><input class="t" id="p_location" placeholder="Lahore, Pakistan"></div>
+      <div><label class="f" for="p_website">Website / LinkedIn</label><input class="t" id="p_website" placeholder="linkedin.com/in/jane"></div>
     </div>
     <label class="f">Professional summary</label>
     <textarea class="t" id="p_summary" placeholder="2–3 lines about your experience and strengths…"></textarea>
@@ -370,7 +374,7 @@ textarea.t{min-height:90px; resize:vertical;}
   </div>
   <div class="card hidden" id="tab-design">
     <div class="sec-title">Template</div>
-    <div class="hint" id="designPremHint" style="display:none; margin:0 0 10px;">👑 Premium active — all 25 templates unlocked.</div>
+    <p class="hint" style="margin:0 0 10px;">Choose any of 25 templates. For automated recruitment systems, use Minimal, Slate or Mono and omit the photo.</p>
     <div class="tplgrid" id="tplGrid"></div>
     <label class="f" style="margin-top:16px;">Photo style</label>
     <div class="btnrow" id="photoShapeRow" style="margin-top:8px;"></div>
@@ -385,38 +389,12 @@ textarea.t{min-height:90px; resize:vertical;}
   </div>
 </div>
 
-<!-- ============ PREMIUM SHEET ============ -->
-<div class="modal hidden" id="premiumModal">
-  <div class="sheet">
-    <h2>👑 Resume Builder Premium</h2>
-    <div class="okmsg" id="premActive" style="display:none; margin-top:0;">👑 Premium is active on this device — all templates unlocked.</div>
-    <div class="price"><b>$9 one-time.</b> No subscription, no account, works fully offline.</div>
-    <div class="feat"><span class="k">🎨</span><span><b>20 extra designer templates</b> — Aurora, Sunset, Mono, Fern, Aero, Glacier, Midnight, Ruby, Linen, Folio, plus Executive, Creative, Compact, Elegant, Bold, Onyx, Cobalt, Stone, Portrait and Timeline.</span></div>
-    <div class="feat"><span class="k">📄</span><span>Every template exports to a crisp A4 PDF.</span></div>
-    <div class="feat"><span class="k">🔑</span><span>One key works on all your devices. Free updates forever.</span></div>
-    <div class="btnrow" id="buyRow"><button class="btn gold block" id="btnBuy">Buy Premium — $9</button></div>
-    <label class="f">Have a license key? Enter it:</label>
-    <div class="keyrow">
-      <input class="t" id="keyInput" placeholder="RB-XXXX-XXXX-XXXX" maxlength="17" autocomplete="off">
-      <button class="btn" id="btnUnlock">Unlock</button>
-    </div>
-    <div class="okmsg" id="keyOk">✅ Premium unlocked — enjoy the new templates!</div>
-    <div class="errmsg" id="keyErr">❌ That key doesn't look right. Check it and try again.</div>
-    <div class="note">Keys are delivered instantly after purchase. Keep yours private — one key per buyer.</div>
-    <div class="btnrow"><button class="btn ghost block" id="btnClosePremium">Close</button></div>
-  </div>
-</div>
-
+<dialog id="credits"><h2>Resume Builder</h2><p>Made by <a href="https://pixelforgestudio.space/">PixelForge Studio</a>. All 25 templates, free without an account.</p><p><a href="../privacy.html">Privacy</a> · <a href="../contact.html">Contact</a> · <a href="https://github.com/abdulsami026-crypto/resume-builder-web">GitHub</a></p><button class="btn" id="closeCredits">Close</button></dialog><div id="printArea" aria-hidden="true"></div>
 <div id="toast"></div>
 <script>
 "use strict";
 /* ================= config ================= */
-/* Paste your Gumroad product link here to enable the Buy button.
-   Leave empty ("") and the button stays hidden until you set it. */
-const GUMROAD_URL = "https://sami4196.gumroad.com/l/resume-builder-premium";
-
 const LS_RESUMES = "rb_resumes_v1";
-const LS_PREMIUM = "rb_premium_v1";
 
 const ACCENTS = ["#1d4ed8","#0f766e","#7c3aed","#be123c","#b45309","#0e7490","#4d7c0f","#334155"];
 
@@ -427,54 +405,33 @@ const TEMPLATES = [
   {id:"classic",    name:"Classic",   free:true,  pdf:"classic", lay:"center", sw:"#f5f1e6"},
   {id:"slate",      name:"Slate",     free:true,  pdf:"minimal", lay:"std",    sw:"#64748b"},
   {id:"paper",      name:"Paper",     free:true,  pdf:"classic", lay:"center", sw:"#f5efe0"},
-  {id:"executive",  name:"Executive", free:false, pdf:"band",    lay:"band",   sw:"#141a26"},
-  {id:"creative",   name:"Creative",  free:false, pdf:"minimal", lay:"std",    sw:"#7c3aed"},
-  {id:"compact",    name:"Compact",   free:false, pdf:"minimal", lay:"std",    sw:"#0e7490"},
-  {id:"elegant",    name:"Elegant",   free:false, pdf:"classic", lay:"center", sw:"#f3ead3"},
-  {id:"bold",       name:"Bold",      free:false, pdf:"band",    lay:"std",    sw:"#be123c"},
-  {id:"onyx",       name:"Onyx",      free:false, pdf:"sidebar", lay:"side",  sb:"dark",   sw:"#161c28"},
-  {id:"cobalt",     name:"Cobalt",    free:false, pdf:"sidebar", lay:"side",   sb:"accent", sw:"#1d4ed8"},
-  {id:"stone",      name:"Stone",     free:false, pdf:"sidebar", lay:"side",   sb:"light",  sw:"#e9edf3"},
-  {id:"portrait",   name:"Portrait",  free:false, pdf:"band",    lay:"phead",  sw:"#0e7490"},
-  {id:"timeline",   name:"Timeline",  free:false, pdf:"minimal", lay:"std",    sw:"#4d7c0f"},
-  {id:"aurora",     name:"Aurora",    free:false, pdf:"band",    lay:"band",   sw:"#7c3aed"},
-  {id:"sunset",     name:"Sunset",    free:false, pdf:"band",    lay:"band",   sw:"#ea580c"},
-  {id:"mono",       name:"Mono",      free:false, pdf:"minimal", lay:"std",    sw:"#181818"},
-  {id:"fern",       name:"Fern",      free:false, pdf:"minimal", lay:"std",    sw:"#166534"},
-  {id:"aero",       name:"Aero",      free:false, pdf:"minimal", lay:"std",    sw:"#dbe4f0"},
-  {id:"glacier",    name:"Glacier",   free:false, pdf:"sidebar", lay:"side",   sb:"light", sbg:"#dbeafe", stx:"#1e3a5f", smut:"#5b7a99", sw:"#bfdbfe"},
-  {id:"midnight",   name:"Midnight",  free:false, pdf:"sidebar", lay:"side",   sb:"dark",  sbg:"#0b1226", stx:"#ffffff", smut:"#aebad6", sw:"#0b1226"},
-  {id:"ruby",       name:"Ruby",      free:false, pdf:"sidebar", lay:"side",   sb:"accent",sbg:"#7f1d1d", stx:"#ffffff", smut:"#f3c1c1", sw:"#991b1b"},
-  {id:"linen",      name:"Linen",     free:false, pdf:"classic", lay:"center", sw:"#e7e0cf"},
-  {id:"folio",      name:"Folio",     free:false, pdf:"band",    lay:"phead",  sw:"#0e7490"},
+  {id:"executive",  name:"Executive", free:true, pdf:"band",    lay:"band",   sw:"#141a26"},
+  {id:"creative",   name:"Creative",  free:true, pdf:"minimal", lay:"std",    sw:"#7c3aed"},
+  {id:"compact",    name:"Compact",   free:true, pdf:"minimal", lay:"std",    sw:"#0e7490"},
+  {id:"elegant",    name:"Elegant",   free:true, pdf:"classic", lay:"center", sw:"#f3ead3"},
+  {id:"bold",       name:"Bold",      free:true, pdf:"band",    lay:"std",    sw:"#be123c"},
+  {id:"onyx",       name:"Onyx",      free:true, pdf:"sidebar", lay:"side",  sb:"dark",   sw:"#161c28"},
+  {id:"cobalt",     name:"Cobalt",    free:true, pdf:"sidebar", lay:"side",   sb:"accent", sw:"#1d4ed8"},
+  {id:"stone",      name:"Stone",     free:true, pdf:"sidebar", lay:"side",   sb:"light",  sw:"#e9edf3"},
+  {id:"portrait",   name:"Portrait",  free:true, pdf:"band",    lay:"phead",  sw:"#0e7490"},
+  {id:"timeline",   name:"Timeline",  free:true, pdf:"minimal", lay:"std",    sw:"#4d7c0f"},
+  {id:"aurora",     name:"Aurora",    free:true, pdf:"band",    lay:"band",   sw:"#7c3aed"},
+  {id:"sunset",     name:"Sunset",    free:true, pdf:"band",    lay:"band",   sw:"#ea580c"},
+  {id:"mono",       name:"Mono",      free:true, pdf:"minimal", lay:"std",    sw:"#181818"},
+  {id:"fern",       name:"Fern",      free:true, pdf:"minimal", lay:"std",    sw:"#166534"},
+  {id:"aero",       name:"Aero",      free:true, pdf:"minimal", lay:"std",    sw:"#dbe4f0"},
+  {id:"glacier",    name:"Glacier",   free:true, pdf:"sidebar", lay:"side",   sb:"light", sbg:"#dbeafe", stx:"#1e3a5f", smut:"#5b7a99", sw:"#bfdbfe"},
+  {id:"midnight",   name:"Midnight",  free:true, pdf:"sidebar", lay:"side",   sb:"dark",  sbg:"#0b1226", stx:"#ffffff", smut:"#aebad6", sw:"#0b1226"},
+  {id:"ruby",       name:"Ruby",      free:true, pdf:"sidebar", lay:"side",   sb:"accent",sbg:"#7f1d1d", stx:"#ffffff", smut:"#f3c1c1", sw:"#991b1b"},
+  {id:"linen",      name:"Linen",     free:true, pdf:"classic", lay:"center", sw:"#e7e0cf"},
+  {id:"folio",      name:"Folio",     free:true, pdf:"band",    lay:"phead",  sw:"#0e7490"},
 ];
 function tplOf(id){ return TEMPLATES.find(t=>t.id===id) || TEMPLATES[0]; }
 
-/* ================= license keys (offline checksum) ================= */
-/* Casual-protection only: stops key sharing, not a determined hacker.
-   SECRET must match gen_keys.py. Stored as char codes, not plaintext. */
-const LK_ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-const LK_SEC = [82,66,45,80,82,69,77,73,85,77,45,57,102,50,107,55,81];
-function lkSecret(){ return LK_SEC.map(c=>String.fromCharCode(c)).join(""); }
-function fnv1a(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h>>>0; }
-function lkValid(key){
-  if(!key) return false;
-  const k = key.trim().toUpperCase().replace(/[\s-]/g,"");
-  if(k.length!==14 || k.slice(0,2)!=="RB") return false;
-  const body = k.slice(2);
-  for(const c of body){ if(LK_ALPHA.indexOf(c)<0) return false; }
-  const chk = fnv1a(lkSecret()+body.slice(0,9)) & 0x7FFF;
-  let tail = "";
-  for(let i=0;i<3;i++) tail += LK_ALPHA[(chk>>>(5*i))%31]; // alphabet has 31 chars
-  return body.slice(9)===tail;
-}
-
 /* ================= state ================= */
 function load(k, fb){ try{ const v = localStorage.getItem(k); return v==null?fb:JSON.parse(v); }catch(e){ return fb; } }
-function store(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function store(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ toast("Storage is full or unavailable. Export a backup to keep your work."); } }
 let resumes = load(LS_RESUMES, []);
-const PREMIUM_BUILD=false; // flipped to true by build-premium.sh for the paid APK
-let premium = PREMIUM_BUILD || load(LS_PREMIUM, false) === true;
 let currentId = null;
 let curTab = "personal";
 
@@ -696,7 +653,7 @@ function resumeHtml(r){
   const p=r.personal||{}, t=tplOf(r.template), acc=r.accent||ACCENTS[0];
   const ps=((r.photoShape||"circle")==="square")?" ps-square":"";
   const contact=[p.email,p.phone,p.location,p.website].filter(x=>x&&x.trim()).map(esc).join(" &nbsp;•&nbsp; ");
-  const photo=p.photo?'<img class="r-photo" src="'+p.photo+'" alt="">':"";
+  const photo=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.photo||"")?'<img class="r-photo" src="'+p.photo+'" alt="">':"";
   const name=esc(p.fullName||"Your Name"), role=esc(p.title||"");
 
   let head="";
@@ -777,20 +734,17 @@ function renderPreview(){ const r=getR(); if(!r) return; $("previewBox").innerHT
 /* ================= design tab ================= */
 function renderDesign(){
   const r=getR(); if(!r) return;
-  $("designPremHint").style.display=premium?"block":"none";
   const g=$("tplGrid"); g.innerHTML="";
   TEMPLATES.forEach(t=>{
-    const locked=!t.free&&!premium;
-    const d=document.createElement("div"); d.className="tpl"+(r.template===t.id?" sel":"");
-    d.innerHTML='<div class="swatch" style="background:'+t.sw+'"></div><div class="tn">'+t.name+'</div>'+
-      (t.free?'<span class="free">FREE</span>':'<span class="lock">👑 PRO</span>');
-    d.onclick=()=>{ if(locked){ openPremium(); return; }
+    const d=document.createElement("button"); d.type="button"; d.setAttribute("aria-pressed", String(r.template===t.id)); d.className="tpl"+(r.template===t.id?" sel":"");
+    d.innerHTML='<div class="swatch" style="background:'+t.sw+'"><span></span><span></span><span></span></div><div class="tn">'+t.name+'</div>';
+    d.onclick=()=>{
       r.template=t.id; touch(); renderDesign(); if(curTab==="preview") renderPreview(); };
     g.appendChild(d);
   });
   const ar=$("accRow"); ar.innerHTML="";
   ACCENTS.forEach(a=>{
-    const s=document.createElement("div"); s.className="acc"+(r.accent===a?" sel":"");
+    const s=document.createElement("button"); s.type="button"; s.setAttribute("aria-label","Accent "+a); s.setAttribute("aria-pressed",String(r.accent===a)); s.className="acc"+(r.accent===a?" sel":"");
     s.style.background=a; s.title=a;
     s.onclick=()=>{ r.accent=a; touch(); renderDesign(); if(curTab==="preview") renderPreview(); };
     ar.appendChild(s);
@@ -830,7 +784,7 @@ function exportPdf(){
   if(window.AndroidPdf && AndroidPdf.generateAndSharePdf){
     try{ AndroidPdf.generateAndSharePdf(JSON.stringify(payload)); toast("Generating PDF…"); }
     catch(e){ toast("PDF failed — try again"); }
-  } else toast("Open this in the Android app to export PDF");
+  } else { $("printArea").innerHTML=resumeHtml(r); window.print(); }
 }
 function shareTextResume(){
   const r=getR(); if(!r) return; const p=r.personal||{};
@@ -843,45 +797,12 @@ function shareTextResume(){
     s+="\n"+(e.degree||"")+(e.school?" — "+e.school:"")+(e.year?" ("+e.year+")":"")+"\n"; });
   if((r.skills||[]).length) s+="\nSkills: "+r.skills.join(", ")+"\n";
   if(window.AndroidShare && AndroidShare.shareText) AndroidShare.shareText("Resume", s);
-  else toast("Open this in the Android app to share");
+  else if(navigator.share) navigator.share({title:"Resume",text:s}).catch(()=>{}); else if(navigator.clipboard) navigator.clipboard.writeText(s).then(()=>toast("Resume text copied")).catch(()=>download("resume.txt",s,"text/plain")); else download("resume.txt",s,"text/plain");
 }
 
-/* ================= premium ================= */
-function openPremium(){
-  $("keyOk").style.display="none"; $("keyErr").style.display="none";
-  $("premActive").style.display=premium?"block":"none";
-  $("buyRow").style.display=(GUMROAD_URL&&!PREMIUM_BUILD)?"flex":"none";
-  $("premiumModal").classList.remove("hidden");
-}
-function closePremium(){ $("premiumModal").classList.add("hidden"); }
-function refreshPremiumUI(){
-  const label=premium?"👑 Premium ✓":"👑 Premium";
-  $("btnPremiumTop").textContent=label;
-  updateHomePremium();
-  if(curTab==="design") renderDesign();
-}
-let _premiumCardHtml=null;
-function updateHomePremium(){
-  const card=$("premiumCard"); if(!card) return;
-  if(_premiumCardHtml===null) _premiumCardHtml=card.innerHTML;
-  if(premium){
-    card.innerHTML='<div class="sec-title">👑 Premium active ✓</div>'+
-      '<div class="hint">All 25 templates are unlocked. Open a resume and pick any template in the Design tab.</div>'+
-      '<div class="btnrow"><button class="btn ghost block" id="btnPremView">View premium details</button></div>';
-    $("btnPremView").onclick=openPremium;
-  } else {
-    card.innerHTML=_premiumCardHtml;
-    $("btnPremiumHome").onclick=openPremium;
-  }
-}
-function tryUnlock(){
-  const k=$("keyInput").value;
-  if(lkValid(k)){ premium=true; store(LS_PREMIUM,true);
-    $("keyOk").style.display="block"; $("keyErr").style.display="none";
-    refreshPremiumUI(); toast("Premium unlocked 🎉"); }
-  else{ $("keyErr").style.display="block"; $("keyOk").style.display="none"; }
-}
-
+function download(name,data,type){const u=URL.createObjectURL(new Blob([data],{type}));const link=document.createElement("a");link.href=u;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function backup(){download("resume-builder-backup.json",JSON.stringify(resumes,null,2),"application/json");}
+function importBackup(file){ if(!file)return; if(file.size>20*1024*1024){toast("Backup is too large");return;} file.text().then(raw=>{ const list=JSON.parse(raw); if(!Array.isArray(list)||!list.every(r=>r&&typeof r.name==="string"&&r.personal&&typeof r.personal==="object"&&Array.isArray(r.experience)&&Array.isArray(r.education)&&Array.isArray(r.skills)))throw Error("Invalid backup"); const clean=list.map(r=>{const n=blankResume(r.name.slice(0,60));const str=v=>typeof v==="string"?v:""; for(const f of PF)n.personal[f]=str(r.personal[f]);n.personal.photo=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(str(r.personal.photo))?r.personal.photo:"";n.experience=r.experience.filter(e=>e&&typeof e==="object").map(e=>({id:uid(),title:str(e.title),company:str(e.company),start:str(e.start),end:str(e.end),current:e.current===true,desc:str(e.desc)}));n.education=r.education.filter(e=>e&&typeof e==="object").map(e=>({id:uid(),degree:str(e.degree),school:str(e.school),year:str(e.year)}));n.skills=r.skills.filter(s=>typeof s==="string");n.template=tplOf(r.template).id;n.accent=ACCENTS.includes(r.accent)?r.accent:ACCENTS[0];n.photoShape=r.photoShape==="square"?"square":"circle";return n;});resumes.push(...clean);save();renderHome();toast("Imported "+clean.length+" resumes");}).catch(()=>toast("Invalid backup file")); }
 /* ================= init ================= */
 function init(){
   bindPersonal();
@@ -895,20 +816,12 @@ function init(){
   $("btnPdf").onclick=exportPdf;
   $("btnPdf2").onclick=exportPdf;
   $("btnShare").onclick=shareTextResume;
-  $("btnPremiumTop").onclick=openPremium;
-  $("btnPremiumHome").onclick=openPremium;
-  $("btnClosePremium").onclick=closePremium;
-  $("btnUnlock").onclick=tryUnlock;
-  $("keyInput").addEventListener("keydown",e=>{ if(e.key==="Enter") tryUnlock(); });
-  $("btnBuy").onclick=()=>{ if(!GUMROAD_URL){ toast("Sales page coming soon"); return; }
-    if(window.AndroidShare&&AndroidShare.openUrl) AndroidShare.openUrl(GUMROAD_URL);
-    else window.open(GUMROAD_URL,"_blank"); };
-  $("premiumModal").addEventListener("click",e=>{ if(e.target===$("premiumModal")) closePremium(); });
-  refreshPremiumUI();
+  $("btnCredits").onclick=()=>$("credits").showModal(); $("closeCredits").onclick=()=>$("credits").close();
+  $("btnBackup").onclick=backup; $("btnImport").onclick=()=>$("backupInput").click(); $("backupInput").onchange=e=>{importBackup(e.target.files[0]);e.target.value="";};
   renderHome(); show("home");
 }
 document.addEventListener("DOMContentLoaded", init);
 </script>
-<script data-goatcounter="https://resumebuilder.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js").catch(()=>{});</script>
 </body>
 </html>
