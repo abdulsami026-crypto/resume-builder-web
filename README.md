@@ -19,4 +19,4 @@ Choose Save as PDF, A4, and disable browser headers/footers. Enable background g
 Resume drafts and photos stay in the browser's local storage. Backup files contain personal data; handle them carefully. Clearing browser data removes drafts.
 
 ## License
-MIT applies to original website code. The previous Android binary is not maintained by this repository; Android users can use the web app.
+MIT applies to original website code. The previous Android binary is not maintained and remains a legacy paid-restriction build; Android users should use the free web app.
