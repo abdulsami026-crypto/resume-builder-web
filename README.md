@@ -1,6 +1,6 @@
 # Resume Builder
 
-A free, browser-based resume editor by [PixelForge Studio](https://pixelforgestudio.space/). [Open the live app](https://abdulsami026-crypto.github.io/resume-builder-web/app/).
+A free, browser-based resume editor by [PixelForge Studio](https://pixelforgestudio.space/). [Open the live app](https://resume.pixelforgestudio.space/app/).
 
 ## Features
 - 25 unlocked templates, accent colors and optional photos
